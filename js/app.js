@@ -10,14 +10,27 @@
 
   /* ---------- Hero film ---------- */
   const video = $('#hero-video'), filmToggle = $('.film-toggle');
-  let wantsFilm = !reduceMotion; // false once the visitor pauses it
-  const play = () => video.play().catch(() => { /* autoplay refused: poster and play button stay */ });
+  // The film always starts by itself (also with the phone's reduce-motion or
+  // battery-saver setting on); the visitor can pause it with the button.
+  let wantsFilm = true; // false once the visitor pauses it
+  video.muted = true;   // some phones only autoplay when the muted property is set
+  const play = () => video.play().catch(() => { /* refused: retried on the first touch below */ });
+  // iPhone Low Power Mode and data saver block autoplay; start on the first touch or scroll instead
+  const kick = (e) => {
+    if (e.target.closest && e.target.closest('.film-toggle')) return;
+    if (wantsFilm && video.paused) play();
+  };
+  ['pointerdown', 'touchend', 'keydown', 'scroll'].forEach((t) =>
+    addEventListener(t, kick, { passive: true, once: true, capture: true }));
+  play();
   const showState = () => {
     filmToggle.dataset.playing = String(!video.paused);
     filmToggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
   };
   video.addEventListener('play', showState);
   video.addEventListener('pause', showState);
+  video.addEventListener('playing', showState);
+  showState(); // the autoplay attribute may have started it before this script ran
   filmToggle.addEventListener('click', () => {
     wantsFilm = video.paused;
     if (wantsFilm) play(); else video.pause();
