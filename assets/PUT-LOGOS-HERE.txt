@@ -1,0 +1,4 @@
+Put two files in this folder before running the prompt:
+  claude-logo.svg   (the orange Claude starburst)
+  uct-logo.svg      (or uct-logo.png)
+No team photos are needed.

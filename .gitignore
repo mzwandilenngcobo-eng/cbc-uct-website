@@ -1,0 +1,13 @@
+# Source footage (not deployed; kept out of the repo)
+/cbc-hero-1080p.mp4
+
+# Backup of the old scroll-driven build (~20 MB of frames)
+/_scroll-version/
+
+# Local Claude settings, Vercel link, OS junk
+.claude/settings.local.json
+.vercel/
+.env*
+Thumbs.db
+desktop.ini
+.DS_Store
